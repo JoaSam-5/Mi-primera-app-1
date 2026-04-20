@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trivia de fútbol estilo Preguntados - Demuestra cuánto sabés de fútbol">
+  <title>⚽ Trivia Futbolera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Partículas de fondo -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <div class="app-container">
+
+    <!-- PANTALLA DE INICIO -->
+    <section id="startScreen" class="screen active">
+      <div class="card start-card">
+        <div class="logo-icon">⚽</div>
+        <h1>Trivia Futbolera</h1>
+        <p class="subtitle">¿Cuánto sabés de fútbol? Respondé 10 preguntas y demostrá que sos un verdadero crack.</p>
+        <button id="btnStart" class="btn-primary" onclick="startGame()">
+          <span>🏆 ¡Empezar!</span>
+        </button>
+        <div class="rules">
+          <div class="rule-item">
+            <span class="rule-icon">📋</span>
+            <span>10 preguntas</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">✅</span>
+            <span>Una sola respuesta correcta</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">🎁</span>
+            <span>Recompensa si ganás</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE PREGUNTAS -->
+    <section id="quizScreen" class="screen">
+      <div class="card quiz-card">
+        <div class="quiz-header">
+          <div class="progress-info">
+            <span id="questionCounter" class="question-counter">Pregunta 1/10</span>
+            <span id="scoreDisplay" class="score-display">⭐ 0 pts</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="progressBar" class="progress-bar" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <div id="questionArea" class="question-area">
+          <h2 id="questionText" class="question-text"></h2>
+        </div>
+
+        <div id="optionsContainer" class="options-container">
+          <!-- Las opciones se generan con JS -->
+        </div>
+
+        <div id="feedbackArea" class="feedback-area hidden">
+          <div id="feedbackContent" class="feedback-content"></div>
+          <button id="btnNext" class="btn-next" onclick="nextQuestion()">
+            Siguiente →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE RESULTADOS -->
+    <section id="resultScreen" class="screen">
+      <div class="card result-card">
+        <div id="resultIcon" class="result-icon"></div>
+        <h2 id="resultTitle" class="result-title"></h2>
+        <p id="resultMessage" class="result-message"></p>
+
+        <div class="score-final">
+          <div class="score-circle" id="scoreCircle">
+            <span id="finalScore" class="final-score-number">0</span>
+            <span class="score-label">/ 10</span>
+          </div>
+        </div>
+
+        <div id="rewardArea" class="reward-area hidden">
+          <div class="reward-glow"></div>
+          <p class="reward-text">🎉 ¡Tu recompensa está lista!</p>
+          <a id="whatsappLink" href="https://wa.me/543855720899" target="_blank" class="btn-whatsapp">
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Contactame por WhatsApp
+          </a>
+        </div>
+
+        <button class="btn-primary btn-replay" onclick="restartGame()">
+          🔄 Jugar de nuevo
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
